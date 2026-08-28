@@ -1,0 +1,33 @@
+{
+  "Files": [
+    {
+      "Id": "C:\\Users\\tarde.cetafaju\\Downloads\\AtAPI_NET7_CADASTRO_AUTH\\AtAPI_NET7_AUTH\\AtAPI\\wwwroot\\css\\site.css",
+      "PackagePath": "staticwebassets\\css\\site.css"
+    },
+    {
+      "Id": "C:\\Users\\tarde.cetafaju\\Downloads\\AtAPI_NET7_CADASTRO_AUTH\\AtAPI_NET7_AUTH\\AtAPI\\wwwroot\\index.html",
+      "PackagePath": "staticwebassets\\index.html"
+    },
+    {
+      "Id": "C:\\Users\\tarde.cetafaju\\Downloads\\AtAPI_NET7_CADASTRO_AUTH\\AtAPI_NET7_AUTH\\AtAPI\\wwwroot\\js\\app.js",
+      "PackagePath": "staticwebassets\\js\\app.js"
+    },
+    {
+      "Id": "obj\\Debug\\net7.0\\staticwebassets\\msbuild.AtAPI.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net7.0\\staticwebassets\\msbuild.build.AtAPI.props",
+      "PackagePath": "build\\AtAPI.props"
+    },
+    {
+      "Id": "obj\\Debug\\net7.0\\staticwebassets\\msbuild.buildMultiTargeting.AtAPI.props",
+      "PackagePath": "buildMultiTargeting\\AtAPI.props"
+    },
+    {
+      "Id": "obj\\Debug\\net7.0\\staticwebassets\\msbuild.buildTransitive.AtAPI.props",
+      "PackagePath": "buildTransitive\\AtAPI.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

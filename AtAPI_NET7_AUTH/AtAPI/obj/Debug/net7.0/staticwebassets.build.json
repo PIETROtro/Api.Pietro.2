@@ -1,0 +1,71 @@
+{
+  "Version": 1,
+  "Hash": "Z9kb/KiTQLVjOKg32CZWTEv+V6piF0jvgiP5sQKvbHw=",
+  "Source": "AtAPI",
+  "BasePath": "_content/AtAPI",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "AtAPI\\wwwroot",
+      "Source": "AtAPI",
+      "ContentRoot": "C:\\Users\\tarde.cetafaju\\Downloads\\AtAPI_NET7_CADASTRO_AUTH\\AtAPI_NET7_AUTH\\AtAPI\\wwwroot\\",
+      "BasePath": "_content/AtAPI",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [
+    {
+      "Identity": "C:\\Users\\tarde.cetafaju\\Downloads\\AtAPI_NET7_CADASTRO_AUTH\\AtAPI_NET7_AUTH\\AtAPI\\wwwroot\\css\\site.css",
+      "SourceId": "AtAPI",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\tarde.cetafaju\\Downloads\\AtAPI_NET7_CADASTRO_AUTH\\AtAPI_NET7_AUTH\\AtAPI\\wwwroot\\",
+      "BasePath": "_content/AtAPI",
+      "RelativePath": "css/site.css",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\css\\site.css"
+    },
+    {
+      "Identity": "C:\\Users\\tarde.cetafaju\\Downloads\\AtAPI_NET7_CADASTRO_AUTH\\AtAPI_NET7_AUTH\\AtAPI\\wwwroot\\index.html",
+      "SourceId": "AtAPI",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\tarde.cetafaju\\Downloads\\AtAPI_NET7_CADASTRO_AUTH\\AtAPI_NET7_AUTH\\AtAPI\\wwwroot\\",
+      "BasePath": "_content/AtAPI",
+      "RelativePath": "index.html",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\index.html"
+    },
+    {
+      "Identity": "C:\\Users\\tarde.cetafaju\\Downloads\\AtAPI_NET7_CADASTRO_AUTH\\AtAPI_NET7_AUTH\\AtAPI\\wwwroot\\js\\app.js",
+      "SourceId": "AtAPI",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\tarde.cetafaju\\Downloads\\AtAPI_NET7_CADASTRO_AUTH\\AtAPI_NET7_AUTH\\AtAPI\\wwwroot\\",
+      "BasePath": "_content/AtAPI",
+      "RelativePath": "js/app.js",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\js\\app.js"
+    }
+  ]
+}

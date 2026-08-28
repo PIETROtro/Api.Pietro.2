@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Banco SENAI · AtAPI</title>
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<div id="loginScreen" class="login-screen">
+  <div class="login-card">
+    <div class="brand"><span class="brand-green">Banco</span><span class="brand-blue">SENAI</span></div>
+    <p class="eyebrow">ATIVIDADE PRÁTICA · AUTENTICAÇÃO</p>
+    <div class="auth-tabs">
+      <button id="tabLogin" class="auth-tab active" type="button" onclick="showAuthTab('login')">Entrar</button>
+      <button id="tabRegister" class="auth-tab" type="button" onclick="showAuthTab('register')">Criar conta</button>
+    </div>
+    <div id="loginPanel">
+      <h1>Entrar no sistema</h1>
+      <p class="login-help">Use o e-mail e a senha cadastrados no sistema.</p>
+      <form id="loginForm" class="form">
+        <label>E-mail<input id="loginEmail" type="email" autocomplete="username" required></label>
+        <label>Senha<input id="loginSenha" type="password" autocomplete="current-password" required></label>
+        <button class="primary" type="submit">Entrar</button>
+      </form>
+    </div>
+    <div id="registerPanel" class="hidden">
+      <h1>Criar sua conta</h1>
+      <p class="login-help">Cadastre seus dados para acessar o BackEnd e o FrontEnd.</p>
+      <form id="registerForm" class="form">
+        <label>Nome<input id="registerNome" autocomplete="name" required></label>
+        <label>E-mail<input id="registerEmail" type="email" autocomplete="email" required></label>
+        <label>Senha<input id="registerSenha" type="password" minlength="6" autocomplete="new-password" required></label>
+        <label>Confirmar senha<input id="registerConfirmar" type="password" minlength="6" autocomplete="new-password" required></label>
+        <button class="primary" type="submit">Criar conta</button>
+      </form>
+    </div>
+    <div id="loginError" class="login-error"></div>
+  </div>
+</div>
+
+<div id="appShell" class="app-shell hidden">
+<header class="topbar">
+  <div class="brand"><span class="brand-green">Banco</span><span class="brand-blue">SENAI</span></div>
+  <nav>
+    <button class="nav-btn active" data-view="dashboard">Dashboard</button>
+    <button class="nav-btn" data-view="clientes">Clientes</button>
+    <button class="nav-btn" data-view="agencias">Agências</button>
+    <button class="nav-btn" data-view="carteiras">Carteiras</button>
+    <button class="nav-btn" data-view="contas">Contas</button>
+    <button class="nav-btn" data-view="operacoes">Operações</button>
+  </nav>
+  <span class="user-badge" id="userBadge">Usuário</span>
+  <button class="logout-btn" onclick="logout()">Sair</button>
+  <span class="api-dot">API ONLINE</span>
+</header>
+<main class="container">
+  <section id="dashboard" class="view active">
+    <div class="cards" id="stats"></div>
+    <div class="grid-2">
+      <div class="panel"><div class="panel-title"><h2>Operações rápidas</h2></div><div class="quick-grid">
+        <button onclick="showView('clientes')">Cadastrar cliente</button><button onclick="showView('agencias')">Gerenciar agência</button><button onclick="showView('contas')">Abertura de conta</button><button onclick="showView('operacoes')">Enviar PIX</button><button onclick="showView('operacoes')">Novo empréstimo</button><button onclick="showView('carteiras')">Gerenciar carteira</button>
+      </div></div>
+      <div class="panel"><div class="panel-title"><h2>Regras cobertas</h2></div><div class="rules"><div><b>R01</b><span>Abertura digital com status Em Análise / Aprovado / Reprovado.</span></div><div><b>R02</b><span>PIX com validação de chave, saldo e atualização das contas.</span></div><div><b>R03</b><span>Empréstimo com juros, parcelas e confirmação.</span></div><div><b>R04–R06</b><span>CRUD de agência, carteira e cliente.</span></div><div><b>AUTH</b><span>Criação de conta, login e token JWT para proteger a API.</span></div></div></div>
+    </div>
+  </section>
+
+  <section id="clientes" class="view"><div class="section-head"><div><p class="eyebrow">R06</p><h2>Clientes</h2></div><button class="primary" onclick="openModal('cliente')">+ Novo cliente</button></div><div class="panel"><div class="table-wrap"><table><thead><tr><th>ID</th><th>Nome</th><th>CPF</th><th>Agência</th><th>Conta</th><th>Saldo</th><th>Status</th></tr></thead><tbody id="clientesTable"></tbody></table></div></div></section>
+
+  <section id="agencias" class="view"><div class="section-head"><div><p class="eyebrow">R04</p><h2>Agências</h2></div><button class="primary" onclick="openModal('agencia')">+ Nova agência</button></div><div class="panel"><div class="table-wrap"><table><thead><tr><th>ID</th><th>Número</th><th>Cidade</th><th>UF</th><th>Ações</th></tr></thead><tbody id="agenciasTable"></tbody></table></div></div></section>
+
+  <section id="carteiras" class="view"><div class="section-head"><div><p class="eyebrow">R05</p><h2>Carteiras</h2></div><button class="primary" onclick="openModal('carteira')">+ Nova carteira</button></div><div class="panel"><div class="table-wrap"><table><thead><tr><th>ID</th><th>Nome</th><th>Aporte inicial</th><th>Ações</th></tr></thead><tbody id="carteirasTable"></tbody></table></div></div></section>
+
+  <section id="contas" class="view"><div class="section-head"><div><p class="eyebrow">R01</p><h2>Contas e aprovação</h2></div><button class="primary" onclick="openModal('conta')">+ Abrir conta</button></div><div class="panel"><div class="table-wrap"><table><thead><tr><th>ID</th><th>Conta</th><th>Cliente</th><th>Saldo</th><th>Status</th><th>Ações</th></tr></thead><tbody id="contasTable"></tbody></table></div></div></section>
+
+  <section id="operacoes" class="view"><div class="section-head"><div><p class="eyebrow">R02 + R03</p><h2>Operações bancárias</h2></div></div><div class="op-grid">
+    <div class="panel"><div class="panel-title"><h2>Enviar PIX</h2><span class="tag">R02</span></div><form id="pixForm" class="form"><label>Conta de origem<select id="pixOrigem"></select></label><label>Chave destino (nº conta ou CPF)<input id="pixDestino" required></label><label>Valor<input id="pixValor" type="number" min="0.01" step="0.01" required></label><button class="primary" type="submit">Enviar PIX</button></form></div>
+    <div class="panel"><div class="panel-title"><h2>Novo empréstimo</h2><span class="tag">R03</span></div><form id="loanForm" class="form"><label>Conta<select id="loanConta"></select></label><label>Valor<input id="loanValor" type="number" min="1" step="0.01" required></label><label>Juros totais (%)<input id="loanJuros" type="number" min="0" step="0.01" value="10" required></label><label>Nº de parcelas<input id="loanParcelas" type="number" min="1" max="60" value="12" required></label><button class="primary" type="submit">Contratar empréstimo</button></form></div>
+  </div><div class="panel"><div class="panel-title"><h2>Últimas movimentações</h2></div><div class="table-wrap"><table><thead><tr><th>Data</th><th>Conta</th><th>Tipo</th><th>Descrição</th><th>Valor</th></tr></thead><tbody id="movTable"></tbody></table></div></div></section>
+</main>
+<div id="toast" class="toast"></div>
+<div id="modal" class="modal"><div class="modal-card"><button class="close" onclick="closeModal()">×</button><h2 id="modalTitle"></h2><form id="modalForm" class="form"></form></div></div>
+</div>
+<script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+1. Extraia o ZIP.
+2. Abra AtAPI.sln no Visual Studio 2022.
+3. Confirme que o SDK .NET 7 está instalado com: dotnet --version
+4. Execute preferencialmente o arquivo executar.bat na pasta AtAPI_NET7_AUTH.
+5. O sistema abre em http://localhost:5288
+6. Na primeira vez, clique em CRIAR CONTA e registre seu próprio usuário.
+7. Depois, use Entrar com o e-mail e a senha cadastrados.
+
+Se o Visual Studio disser que o processo já está em execução, feche a execução anterior com o botão Parar (quadrado vermelho) ou use executar.bat, que encerra uma instância anterior do AtAPI.exe antes de iniciar.
